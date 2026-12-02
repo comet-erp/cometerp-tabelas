@@ -1,39 +1,31 @@
 # cometerp-tabelas
 
-Pacote das tabelas fiscais oficiais usado pelo CometERP.
+Pacote de tabelas oficiais (fiscais) usado pela atualizacao de tabelas do CometERP.
+A pasta `pacote/` contem os CSVs, o `fontes.json` e o `manifest.json` (versao, sha256 e numero de linhas de cada tabela).
 
-A API de cada loja lê `pacote/manifest.json` daqui (no máximo uma vez a cada 24 horas),
-compara com o banco da loja e o sistema avisa quando há tabelas novas para atualizar.
+## De onde vem cada tabela
 
-Endereço lido pela API:
+| Tabela | Fonte |
+|---|---|
+| ncm | Siscomex - Resolucao Gecex n. 926/2026 |
+| cfop | Ajuste SINIEF |
+| cst_ibs_cbs, c_class_trib, c_cred_pres | Receita Federal - Informe Tecnico RT 2025.002 |
+| meio_pagamento | MOC da NF-e |
+| aliquota_ibs_cbs | LC 214/2025 |
 
-    https://raw.githubusercontent.com/comet-erp/cometerp-tabelas/main/pacote/manifest.json
+## Como regenerar
 
-## Conteúdo
+Scripts em `C:\Docs\CometERPerramentas	abelas-oficiais\` (fora do repositorio CometERP).
 
-```
-pacote/
-  manifest.json        versão, data e SHA-256 de cada CSV
-  ncm.csv              Siscomex
-  cfop.csv             Ajuste SINIEF
-  cst_ibs_cbs.csv      Receita Federal (Reforma Tributária)
-  c_class_trib.csv     Receita Federal (Reforma Tributária)
-  c_cred_pres.csv      Receita Federal (Reforma Tributária)
-  meio_pagamento.csv   Manual da NF-e
-  aliquota_ibs_cbs.csv alíquotas de referência IBS/CBS
-```
+1. NCM (baixa a tabela vigente do Portal Unico Siscomex):
+   `python gerar_ncm.py <pasta>\pacote\ncm.csv`
+2. Demais CSVs: atualizar manualmente em `pacote/` conforme a fonte.
+3. Manifesto (use a data de hoje como versao, aaaa.mm.dd):
+   `python gerar_manifesto.py <pasta>\pacote 2026.10.26 --fontes <pasta>\pacote\fontes.json`
 
-## Formato dos CSVs
+## Como publicar
 
-- UTF-8 (BOM opcional), separador `;`.
-- Campos entre aspas opcionais; aspas internas dobradas.
-- 1ª linha com os nomes das colunas do banco do CometERP.
-
-## Publicar uma atualização
-
-1. Trocar os CSVs em `pacote/`.
-2. Gerar o `manifest.json` com a versão `aaaa.mm.dd` (`.2`, `.3` se publicar mais de uma vez no dia).
-3. Commit e push na `main`.
-
-Os dados são públicos, publicados pelos órgãos oficiais. Este repositório só os reúne no
-formato que o CometERP importa.
+1. Conferir o `manifest.json` gerado (versao, linhas, sha256).
+2. Fazer commit da pasta `pacote/` neste repositorio.
+3. Push para o repositorio publico `comet-erp/cometerp-tabelas` (conta comet-erp).
+4. No CometERP, abrir a tela de situacao das tabelas e usar "Verificar agora".

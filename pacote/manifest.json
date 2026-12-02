@@ -1,0 +1,56 @@
+{
+  "formato": 1,
+  "versao": "2026.10.26",
+  "publicadoEm": "2026-10-26",
+  "tabelas": [
+    {
+      "tabela": "ncm",
+      "arquivo": "ncm.csv",
+      "sha256": "3a3d73c3076ff4f30601348a712525f48714f4cddb56269c15c73c0448d4998d",
+      "linhas": 10516,
+      "fonte": "Siscomex - Resolução Gecex nº 926/2026"
+    },
+    {
+      "tabela": "cfop",
+      "arquivo": "cfop.csv",
+      "sha256": "f9fff0ac6e1c363a7082c71c09525e9179c536ad9ce9553003081d853cbd544d",
+      "linhas": 619,
+      "fonte": "Ajuste SINIEF"
+    },
+    {
+      "tabela": "cst_ibs_cbs",
+      "arquivo": "cst_ibs_cbs.csv",
+      "sha256": "b0077b1cb2cfe93a53af1fd7ef085ffc5a683486d57a570fd80c5f37a18bfaf7",
+      "linhas": 18,
+      "fonte": "Receita Federal - Informe Técnico RT 2025.002"
+    },
+    {
+      "tabela": "c_class_trib",
+      "arquivo": "c_class_trib.csv",
+      "sha256": "f15f27fb973066d28d9cebf530c8c6e8afdb27965ef1b54e6cbef8d1d3cd9c58",
+      "linhas": 164,
+      "fonte": "Receita Federal - Informe Técnico RT 2025.002"
+    },
+    {
+      "tabela": "c_cred_pres",
+      "arquivo": "c_cred_pres.csv",
+      "sha256": "1d2382494c5675b39c0288f7d354e889b5bf3336466114307abbc136f069c5be",
+      "linhas": 13,
+      "fonte": "Receita Federal - Informe Técnico RT 2025.002"
+    },
+    {
+      "tabela": "meio_pagamento",
+      "arquivo": "meio_pagamento.csv",
+      "sha256": "d92aa544c938eca0f452d30c44585767aa39ab1aa1d4fe66da3e5236e49c5661",
+      "linhas": 23,
+      "fonte": "MOC da NF-e"
+    },
+    {
+      "tabela": "aliquota_ibs_cbs",
+      "arquivo": "aliquota_ibs_cbs.csv",
+      "sha256": "abe6229db7d95ac8f9f3e1edd1a8c78c8b52b5ab0cb3ce5e845f7a5a5b5fcec3",
+      "linhas": 2,
+      "fonte": "LC 214/2025"
+    }
+  ]
+}
