@@ -15,7 +15,7 @@ A pasta `pacote/` contem os CSVs, o `fontes.json` e o `manifest.json` (versao, s
 
 ## Como regenerar
 
-Scripts em `C:\Docs\CometERPerramentas	abelas-oficiais\` (fora do repositorio CometERP).
+Scripts em `C:\Docs\CometERP\ferramentas\tabelas-oficiais\` (fora do repositorio CometERP).
 
 1. NCM (baixa a tabela vigente do Portal Unico Siscomex):
    `python gerar_ncm.py <pasta>\pacote\ncm.csv`
@@ -29,3 +29,6 @@ Scripts em `C:\Docs\CometERPerramentas	abelas-oficiais\` (fora do repositorio C
 2. Fazer commit da pasta `pacote/` neste repositorio.
 3. Push para o repositorio publico `comet-erp/cometerp-tabelas` (conta comet-erp).
 4. No CometERP, abrir a tela de situacao das tabelas e usar "Verificar agora".
+
+Os arquivos de `pacote/` vao byte a byte (ver `.gitattributes`): o git nao pode trocar as
+quebras de linha, senao o SHA-256 deixa de bater com o `manifest.json`.
